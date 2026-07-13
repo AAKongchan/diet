@@ -11,13 +11,6 @@ const TABS = [
   { key: 'quarterly', name: '季' }
 ]
 
-const PLACEHOLDERS = {
-  daily: '今天血糖控制得如何？饮食、运动、心情有什么值得记录的？',
-  weekly: '本周整体控糖情况如何？有哪些做得好，哪些需要改进？',
-  monthly: '本月体重、饮食、运动目标达成了吗？下个月的重点是什么？',
-  quarterly: '本季度健康状况有哪些变化？下一季度的健康目标是什么？'
-}
-
 Page({
   data: {
     tabs: TABS,

@@ -1,4 +1,4 @@
-<navigation-bar title="糖尿病饮食指南" back="{{false}}" color="black" background="#FFF"></navigation-bar>
+<navigation-bar title="健康饮食指南" back="{{false}}" color="black" background="#FFF"></navigation-bar>
 
 <view class="page">
   <region-tabs

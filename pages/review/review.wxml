@@ -21,7 +21,7 @@
       <textarea
         class="review-textarea"
         value="{{content}}"
-        placeholder="{{activeTab === 'daily' ? '今天血糖控制得如何？饮食、运动、心情有什么值得记录的？' : activeTab === 'weekly' ? '本周整体控糖情况如何？有哪些做得好，哪些需要改进？' : activeTab === 'monthly' ? '本月体重、饮食、运动目标达成了吗？下个月的重点是什么？' : '本季度健康状况有哪些变化？下一季度的健康目标是什么？'}}"
+        placeholder="{{activeTab === 'daily' ? '今天饮食管理做得如何？运动、心情有什么值得记录的？' : activeTab === 'weekly' ? '本周整体饮食管理如何？有哪些做得好，哪些需要改进？' : activeTab === 'monthly' ? '本月体重、饮食、运动目标达成了吗？下个月的重点是什么？' : '本季度健康状况有哪些变化？下一季度的健康目标是什么？'}}"
         maxlength="2000"
         bindinput="onInput"
       ></textarea>
@@ -31,7 +31,7 @@
     <!-- 计划入口 -->
     <view class="card plan-entry">
       <view class="section-title">制定计划</view>
-      <view class="plan-desc">为每天、每周、每月、每季度设定清晰的控糖目标。</view>
+      <view class="plan-desc">为每天、每周、每月、每季度设定清晰的健康目标。</view>
       <button class="btn-secondary" bindtap="goToPlan">去制定计划</button>
     </view>
 

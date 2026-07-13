@@ -1,5 +1,5 @@
 /**
- * 首页：地区糖尿病饮食指南
+ * 首页：地区健康饮食指南
  */
 const { getRegions, getRegionById } = require('../../utils/recipe-data.js')
 
