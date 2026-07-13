@@ -1,8 +1,9 @@
-<scroll-view class="region-tabs" scroll-x enable-flex show-scrollbar="{{false}}">
+<scroll-view class="region-tabs" scroll-x enable-flex show-scrollbar="{{false}}" scroll-left="{{scrollLeft}}" scroll-with-animation>
   <view class="tabs-inner">
     <view
       wx:for="{{regions}}"
       wx:key="id"
+      id="tab-{{item.id}}"
       class="tab-item {{activeId === item.id ? 'active' : ''}}"
       data-id="{{item.id}}"
       bindtap="onTap"

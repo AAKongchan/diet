@@ -22,6 +22,9 @@ Page({
 
   onShow() {
     this.loadHistory()
+    if (typeof this.getTabBar === 'function' && this.getTabBar()) {
+      this.getTabBar().setData({ selected: 2 })
+    }
   },
 
   loadHistory() {

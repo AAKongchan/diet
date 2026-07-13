@@ -3,7 +3,19 @@
 <view class="page lottery-page">
   <view class="lottery-header">
     <view class="lottery-title">今天吃什么？</view>
-    <view class="lottery-desc">点击开始，让转盘帮你从各地区食谱中随机选一套</view>
+    <view class="lottery-desc">选择餐别，让转盘帮你推荐</view>
+  </view>
+
+  <view class="meal-tabs">
+    <view
+      wx:for="{{meals}}"
+      wx:key="key"
+      class="meal-tab {{activeMeal === item.key ? 'active' : ''}}"
+      data-key="{{item.key}}"
+      bindtap="onMealChange"
+    >
+      {{item.name}}
+    </view>
   </view>
 
   <view class="wheel-box">

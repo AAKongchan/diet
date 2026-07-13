@@ -9,6 +9,12 @@ Page({
     ]
   },
 
+  onShow() {
+    if (typeof this.getTabBar === 'function' && this.getTabBar()) {
+      this.getTabBar().setData({ selected: 4 })
+    }
+  },
+
   onNavigate(e) {
     const { url } = e.currentTarget.dataset
     wx.navigateTo({ url })

@@ -4,9 +4,17 @@
 const { getRegions } = require('../../utils/recipe-data.js')
 
 const COLORS = ['#4CAF50', '#2196F3', '#FF9800', '#9C27B0', '#F44336']
+const MEAL_TYPES = [
+  { key: 'all', name: '全部' },
+  { key: 'breakfast', name: '早餐' },
+  { key: 'lunch', name: '午餐' },
+  { key: 'dinner', name: '晚餐' }
+]
 
 Page({
   data: {
+    meals: MEAL_TYPES,
+    activeMeal: 'all',
     items: [],
     isSpinning: false,
     showResult: false,
@@ -14,11 +22,24 @@ Page({
   },
 
   onLoad() {
+    this.buildItems('all')
+  },
+
+  onShow() {
+    if (typeof this.getTabBar === 'function' && this.getTabBar()) {
+      this.getTabBar().setData({ selected: 1 })
+    }
+  },
+
+  buildItems(mealType) {
     const regions = getRegions()
-    // 按地区分扇区，每个地区携带其全部食谱，结果再随机选一套
+    const meals = mealType === 'all'
+      ? ['breakfast', 'lunch', 'dinner']
+      : [mealType]
+
     const items = regions.map((region, index) => {
       const recipes = []
-      ;['breakfast', 'lunch', 'dinner'].forEach(meal => {
+      meals.forEach(meal => {
         region.recipes[meal].forEach(recipe => {
           recipes.push({
             ...recipe,
@@ -36,7 +57,14 @@ Page({
         recipes
       }
     })
-    this.setData({ items })
+    this.setData({ items, activeMeal: mealType, showResult: false, resultRecipe: null })
+  },
+
+  onMealChange(e) {
+    if (this.data.isSpinning) return
+    const { key } = e.currentTarget.dataset
+    if (key === this.data.activeMeal) return
+    this.buildItems(key)
   },
 
   onStart() {

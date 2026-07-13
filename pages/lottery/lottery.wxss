@@ -10,7 +10,7 @@
 
 .lottery-header {
   text-align: center;
-  margin-bottom: 40rpx;
+  margin-bottom: 32rpx;
 }
 
 .lottery-title {
@@ -25,8 +25,38 @@
   color: var(--text-secondary);
 }
 
+.meal-tabs {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  background: #FFFFFF;
+  border-radius: 40rpx;
+  padding: 8rpx;
+  box-shadow: var(--shadow);
+  margin-bottom: 40rpx;
+}
+
+.meal-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 64rpx;
+  padding: 0 36rpx;
+  font-size: 28rpx;
+  color: var(--text-secondary);
+  border-radius: 32rpx;
+  transition: all 0.2s ease;
+}
+
+.meal-tab.active {
+  background: var(--primary);
+  color: #FFFFFF;
+  font-weight: 500;
+}
+
 .wheel-box {
-  margin: 40rpx 0;
+  margin: 24rpx 0;
 }
 
 .lottery-action {
