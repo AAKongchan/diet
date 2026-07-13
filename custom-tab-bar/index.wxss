@@ -40,6 +40,11 @@ button.tab-item::after {
   opacity: 0.6;
 }
 
+.tab-item.active {
+  background: var(--primary-light);
+  border-radius: 24rpx;
+}
+
 .tab-icon {
   font-size: 40rpx;
   line-height: 1;
