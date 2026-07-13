@@ -15,13 +15,29 @@
   z-index: 999;
 }
 
-.tab-item {
+.tab-item,
+button.tab-item {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   height: 96rpx;
-  padding: 0 20rpx;
+  padding: 0 30rpx;
+  min-width: 100rpx;
+  background: transparent;
+  border: none;
+  margin: 0;
+  line-height: normal;
+  border-radius: 0;
+  font-weight: normal;
+}
+
+button.tab-item::after {
+  border: none;
+}
+
+.tab-item-hover {
+  opacity: 0.6;
 }
 
 .tab-icon {
