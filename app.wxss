@@ -21,7 +21,9 @@ page {
 
 .page {
   min-height: 100vh;
+  min-height: calc(100vh + env(safe-area-inset-bottom));
   box-sizing: border-box;
+  background-color: var(--bg);
   padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
 }
 
@@ -121,6 +123,7 @@ page {
 
 .safe-bottom {
   padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+  padding-bottom: calc(24rpx + constant(safe-area-inset-bottom));
 }
 
 .text-primary { color: var(--primary); }
