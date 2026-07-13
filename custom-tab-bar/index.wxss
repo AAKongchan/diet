@@ -1,8 +1,4 @@
 .tab-bar {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
   height: calc(112rpx + env(safe-area-inset-bottom));
   background: #FFFFFF;
   border-top: 2rpx solid #E8E8E8;
@@ -12,11 +8,9 @@
   justify-content: space-around;
   padding-top: 8rpx;
   box-sizing: border-box;
-  z-index: 999;
 }
 
-.tab-item,
-button.tab-item {
+.tab-item {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -24,16 +18,6 @@ button.tab-item {
   height: 96rpx;
   padding: 0 30rpx;
   min-width: 100rpx;
-  background: transparent;
-  border: none;
-  margin: 0;
-  line-height: normal;
-  border-radius: 0;
-  font-weight: normal;
-}
-
-button.tab-item::after {
-  border: none;
 }
 
 .tab-item-hover {
