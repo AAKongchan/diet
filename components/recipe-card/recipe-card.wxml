@@ -1,0 +1,16 @@
+<view class="recipe-card">
+  <view class="recipe-header">
+    <view class="meal-tag" style="background: {{mealColor}}20; color: {{mealColor}};">
+      {{mealType}}
+    </view>
+    <view class="calorie">{{recipe.calories}} 千卡</view>
+  </view>
+  <view class="recipe-name">{{recipe.name}}</view>
+  <view class="recipe-ingredients">
+    <text wx:for="{{recipe.ingredients}}" wx:key="*this" class="ingredient">{{item}}</text>
+  </view>
+  <view class="recipe-tags">
+    <text wx:for="{{recipe.tags}}" wx:key="*this" class="tag">{{item}}</text>
+  </view>
+  <view wx:if="{{recipe.method}}" class="recipe-method">{{recipe.method}}</view>
+</view>

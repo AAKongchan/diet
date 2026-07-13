@@ -1,0 +1,4 @@
+<view class="chart-wrapper">
+  <canvas wx:if="{{data.length > 1}}" type="2d" id="lineCanvas" class="line-canvas"></canvas>
+  <view wx:else class="empty-state">记录至少 2 条体重数据即可查看趋势图</view>
+</view>

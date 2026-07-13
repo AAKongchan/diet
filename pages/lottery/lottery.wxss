@@ -1,0 +1,101 @@
+.lottery-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24rpx;
+}
+
+.lottery-header {
+  text-align: center;
+  margin-bottom: 40rpx;
+}
+
+.lottery-title {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin-bottom: 12rpx;
+}
+
+.lottery-desc {
+  font-size: 28rpx;
+  color: var(--text-secondary);
+}
+
+.wheel-box {
+  margin: 40rpx 0;
+}
+
+.lottery-action {
+  width: 100%;
+  max-width: 560rpx;
+  margin-top: 60rpx;
+}
+
+.lottery-action .btn-primary {
+  width: 100%;
+}
+
+.lottery-action .btn-primary.disabled {
+  background: #BDBDBD;
+  box-shadow: none;
+}
+
+.result-body {
+  text-align: center;
+  margin-bottom: 40rpx;
+}
+
+.result-name {
+  font-size: 38rpx;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 20rpx;
+}
+
+.result-meta {
+  display: flex;
+  justify-content: center;
+  gap: 16rpx;
+  margin-bottom: 24rpx;
+}
+
+.result-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40rpx;
+  padding: 0 16rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+}
+
+.result-tag.region {
+  color: #4CAF50;
+  background: #E8F5E9;
+}
+
+.result-tag.meal {
+  color: #FF9800;
+  background: #FFF3E0;
+}
+
+.result-tag.cal {
+  color: #2196F3;
+  background: #E3F2FD;
+}
+
+.result-ingredients {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12rpx;
+}
+
+.ingredient-tag {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  background: var(--bg);
+  padding: 8rpx 16rpx;
+  border-radius: 8rpx;
+}

@@ -1,0 +1,39 @@
+<navigation-bar title="随机食谱转盘" back="{{false}}" color="black" background="#FFF"></navigation-bar>
+
+<view class="page lottery-page">
+  <view class="lottery-header">
+    <view class="lottery-title">今天吃什么？</view>
+    <view class="lottery-desc">点击开始，让转盘帮你从各地区食谱中随机选一套</view>
+  </view>
+
+  <view class="wheel-box">
+    <wheel id="recipeWheel" items="{{items}}" bind:finish="onWheelFinish"></wheel>
+  </view>
+
+  <view class="lottery-action">
+    <button class="btn-primary {{isSpinning ? 'disabled' : ''}}" bindtap="onStart" disabled="{{isSpinning}}">
+      {{isSpinning ? '转盘中...' : '开始转盘'}}
+    </button>
+  </view>
+
+  <modal
+    visible="{{showResult}}"
+    title="今日推荐"
+    confirmText="收下啦"
+    bind:confirm="closeResult"
+  >
+    <view slot="body" class="result-body">
+      <view class="result-name">{{resultRecipe.name}}</view>
+      <view class="result-meta">
+        <text class="result-tag region">{{resultRecipe.regionName}}</text>
+        <text class="result-tag meal">{{resultRecipe.mealName}}</text>
+        <text class="result-tag cal">{{resultRecipe.calories}}千卡</text>
+      </view>
+      <view class="result-ingredients">
+        <text wx:for="{{resultRecipe.ingredients}}" wx:key="*this" class="ingredient-tag">{{item}}</text>
+      </view>
+    </view>
+  </modal>
+
+  <view class="safe-bottom"></view>
+</view>

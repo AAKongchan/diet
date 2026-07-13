@@ -1,0 +1,19 @@
+<view class="wheel-wrapper">
+  <view class="wheel-pointer">▼</view>
+  <view
+    class="wheel {{isSpinning ? 'spinning' : ''}}"
+    style="transform: rotate({{rotation}}deg);"
+  >
+    <view
+      wx:for="{{items}}"
+      wx:key="index"
+      class="wheel-sector"
+      style="transform: rotate({{index * 360 / items.length}}deg); background: {{item.color}};"
+    >
+      <view class="sector-text" style="transform: rotate({{360 / items.length / 2}}deg);">
+        {{item.name}}
+      </view>
+    </view>
+  </view>
+  <view class="wheel-center"></view>
+</view>

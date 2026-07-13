@@ -1,0 +1,15 @@
+<view class="habit-item">
+  <view class="habit-info" bindtap="onEdit">
+    <view class="habit-icon">{{habit.icon}}</view>
+    <view class="habit-meta">
+      <view class="habit-name">{{habit.name}}</view>
+      <view class="habit-target">目标 {{habit.target}}{{habit.unit}}/天</view>
+    </view>
+  </view>
+  <view class="habit-actions">
+    <view class="btn-icon {{habit.count <= 0 ? 'disabled' : ''}}" bindtap="onMinus">-</view>
+    <view class="habit-count">{{habit.count || 0}}/{{habit.target}}</view>
+    <view class="btn-icon" bindtap="onAdd">+</view>
+    <view wx:if="{{!habit.isDefault}}" class="btn-icon delete" bindtap="onDelete">×</view>
+  </view>
+</view>

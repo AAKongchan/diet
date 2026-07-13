@@ -1,0 +1,35 @@
+<navigation-bar title="糖尿病饮食指南" back="{{false}}" color="black" background="#FFF"></navigation-bar>
+
+<view class="page">
+  <region-tabs
+    regions="{{regions}}"
+    activeId="{{activeRegionId}}"
+    bind:change="onRegionChange"
+  ></region-tabs>
+
+  <scroll-view class="guide-scroll" scroll-y type="list">
+    <view class="container">
+      <view wx:if="{{currentRegion}}" class="region-intro card">
+        <view class="intro-title">{{currentRegion.name}}饮食特点</view>
+        <view class="intro-text">{{currentRegion.description}}</view>
+      </view>
+
+      <view wx:for="{{meals}}" wx:key="key" class="meal-section">
+        <view class="section-title" style="color: {{item.color}};">
+          <view class="title-dot" style="background: {{item.color}};"></view>
+          {{item.name}}
+        </view>
+        <recipe-card
+          wx:for="{{currentRegion.recipes[item.key]}}"
+          wx:for-item="recipe"
+          wx:key="id"
+          mealType="{{item.name}}"
+          mealColor="{{item.color}}"
+          recipe="{{recipe}}"
+        ></recipe-card>
+      </view>
+
+      <view class="safe-bottom"></view>
+    </view>
+  </scroll-view>
+</view>

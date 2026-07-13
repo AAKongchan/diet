@@ -1,0 +1,51 @@
+<navigation-bar title="制定计划" back="{{true}}" color="black" background="#FFF"></navigation-bar>
+
+<view class="page">
+  <view class="container">
+    <!-- 周期 Tab -->
+    <view class="period-tabs">
+      <view
+        wx:for="{{tabs}}"
+        wx:key="key"
+        class="period-tab {{activeTab === item.key ? 'active' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="onTabTap"
+      >
+        {{item.name}}
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="section-title">{{activeTab === 'daily' ? '每日计划' : activeTab === 'weekly' ? '每周计划' : activeTab === 'monthly' ? '每月计划' : '每季度计划'}}</view>
+      <view class="period-key">{{currentKey}}</view>
+
+      <view wx:if="{{items.length === 0}}" class="empty-tip">
+        还没有{{activeTab === 'daily' ? '今日' : activeTab === 'weekly' ? '本周' : activeTab === 'monthly' ? '本月' : '本季度'}}计划，快添加一条吧
+      </view>
+
+      <view class="plan-list">
+        <view wx:for="{{items}}" wx:key="id" class="plan-item {{item.done ? 'done' : ''}}">
+          <view class="checkbox" data-id="{{item.id}}" bindtap="togglePlan">
+            <view wx:if="{{item.done}}" class="check-icon">✓</view>
+          </view>
+          <view class="plan-text">{{item.text}}</view>
+          <view class="btn-icon delete" data-id="{{item.id}}" bindtap="deletePlan">×</view>
+        </view>
+      </view>
+
+      <view class="add-plan-row">
+        <input
+          class="add-plan-input"
+          value="{{newPlan}}"
+          placeholder="添加一条计划"
+          bindinput="onInput"
+          confirm-type="done"
+          bindconfirm="addPlan"
+        />
+        <button class="btn-primary add-plan-btn" bindtap="addPlan">添加</button>
+      </view>
+    </view>
+
+    <view class="safe-bottom"></view>
+  </view>
+</view>

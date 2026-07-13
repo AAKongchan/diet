@@ -1,0 +1,13 @@
+<scroll-view class="region-tabs" scroll-x enhanced show-scrollbar="{{false}}">
+  <view class="tabs-inner">
+    <view
+      wx:for="{{regions}}"
+      wx:key="id"
+      class="tab-item {{activeId === item.id ? 'active' : ''}}"
+      data-id="{{item.id}}"
+      bindtap="onTap"
+    >
+      {{item.name}}
+    </view>
+  </view>
+</scroll-view>

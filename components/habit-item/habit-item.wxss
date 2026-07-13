@@ -1,0 +1,73 @@
+.habit-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #FFFFFF;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.habit-info {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.habit-icon {
+  width: 72rpx;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary-light);
+  border-radius: 50%;
+  font-size: 36rpx;
+  margin-right: 20rpx;
+}
+
+.habit-meta {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.habit-name {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 6rpx;
+}
+
+.habit-target {
+  font-size: 24rpx;
+  color: var(--text-muted);
+}
+
+.habit-actions {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.habit-count {
+  min-width: 80rpx;
+  text-align: center;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.btn-icon.disabled {
+  background: #EEEEEE;
+  color: #BBBBBB;
+}
+
+.btn-icon.delete {
+  background: #FFEBEE;
+  color: #F44336;
+}

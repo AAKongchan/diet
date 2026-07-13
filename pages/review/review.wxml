@@ -1,0 +1,40 @@
+<navigation-bar title="复盘与计划" back="{{false}}" color="black" background="#FFF"></navigation-bar>
+
+<view class="page">
+  <view class="container">
+    <!-- 周期 Tab -->
+    <view class="period-tabs">
+      <view
+        wx:for="{{tabs}}"
+        wx:key="key"
+        class="period-tab {{activeTab === item.key ? 'active' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="onTabTap"
+      >
+        {{item.name}}
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="section-title">{{activeTab === 'daily' ? '每日复盘' : activeTab === 'weekly' ? '每周复盘' : activeTab === 'monthly' ? '每月复盘' : '每季度复盘'}}</view>
+      <view class="period-key">{{currentKey}}</view>
+      <textarea
+        class="review-textarea"
+        value="{{content}}"
+        placeholder="{{activeTab === 'daily' ? '今天血糖控制得如何？饮食、运动、心情有什么值得记录的？' : activeTab === 'weekly' ? '本周整体控糖情况如何？有哪些做得好，哪些需要改进？' : activeTab === 'monthly' ? '本月体重、饮食、运动目标达成了吗？下个月的重点是什么？' : '本季度健康状况有哪些变化？下一季度的健康目标是什么？'}}"
+        maxlength="2000"
+        bindinput="onInput"
+      ></textarea>
+      <button class="btn-primary mt-12" bindtap="onSave">保存复盘</button>
+    </view>
+
+    <!-- 计划入口 -->
+    <view class="card plan-entry">
+      <view class="section-title">制定计划</view>
+      <view class="plan-desc">为每天、每周、每月、每季度设定清晰的控糖目标。</view>
+      <button class="btn-secondary" bindtap="goToPlan">去制定计划</button>
+    </view>
+
+    <view class="safe-bottom"></view>
+  </view>
+</view>

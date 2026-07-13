@@ -1,0 +1,54 @@
+<navigation-bar title="BMI & 体重" back="{{false}}" color="black" background="#FFF"></navigation-bar>
+
+<view class="page">
+  <view class="container">
+    <!-- 输入区 -->
+    <view class="card input-card">
+      <view class="section-title">身体数据</view>
+      <view class="form-row">
+        <view class="form-item">
+          <text class="form-label">身高 (cm)</text>
+          <input type="digit" value="{{height}}" placeholder="请输入身高" bindinput="onHeightInput" />
+        </view>
+        <view class="form-item">
+          <text class="form-label">体重 (kg)</text>
+          <input type="digit" value="{{weight}}" placeholder="请输入体重" bindinput="onWeightInput" />
+        </view>
+      </view>
+      <view class="btn-group">
+        <button class="btn-secondary" bindtap="onCalculate">计算 BMI</button>
+        <button class="btn-primary" bindtap="onRecord">记录体重</button>
+      </view>
+    </view>
+
+    <!-- 结果区 -->
+    <view wx:if="{{bmi > 0}}" class="card result-card">
+      <view class="bmi-value">{{bmi}}</view>
+      <view class="bmi-category" style="background: {{category.color}}20; color: {{category.color}};">
+        {{category.label}}
+      </view>
+      <view class="bmi-suggestion">{{suggestion}}</view>
+    </view>
+
+    <!-- 折线图 -->
+    <view class="card chart-card">
+      <view class="section-title">体重趋势</view>
+      <line-chart data="{{chartData}}"></line-chart>
+    </view>
+
+    <!-- 历史记录 -->
+    <view class="card history-card">
+      <view class="section-title">最近记录</view>
+      <view wx:if="{{history.length === 0}}" class="empty-state">暂无体重记录</view>
+      <view wx:for="{{history}}" wx:key="date" class="history-item">
+        <view class="history-info">
+          <view class="history-date">{{item.date}}</view>
+          <view class="history-weight">{{item.weight}} kg / BMI {{item.bmi}}</view>
+        </view>
+        <view class="btn-icon delete" data-date="{{item.date}}" bindtap="onDeleteRecord">×</view>
+      </view>
+    </view>
+
+    <view class="safe-bottom"></view>
+  </view>
+</view>

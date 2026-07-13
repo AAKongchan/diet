@@ -1,0 +1,53 @@
+<navigation-bar title="小习惯" back="{{false}}" color="black" background="#FFF"></navigation-bar>
+
+<view class="page">
+  <view class="container">
+    <view class="habits-header">
+      <view class="section-title">今日打卡</view>
+      <view class="habits-date">{{today}}</view>
+    </view>
+
+    <habit-item
+      wx:for="{{habits}}"
+      wx:key="id"
+      habit="{{item}}"
+      bind:add="onAdd"
+      bind:minus="onMinus"
+      bind:edit="onEdit"
+      bind:delete="onDelete"
+    ></habit-item>
+
+    <view wx:if="{{habits.length === 0}}" class="empty-state">还没有习惯，点击下方按钮添加</view>
+
+    <view class="add-btn-wrapper">
+      <button class="btn-secondary" bindtap="openAddModal">+ 添加习惯</button>
+    </view>
+
+    <view class="safe-bottom"></view>
+  </view>
+</view>
+
+<!-- 添加/编辑习惯弹窗 -->
+<modal
+  visible="{{showAddModal}}"
+  title="{{editingId ? '编辑习惯' : '添加习惯'}}"
+  confirmText="保存"
+  showCancel
+  bind:confirm="saveHabit"
+  bind:cancel="closeAddModal"
+>
+  <view slot="body" class="habit-form">
+    <view class="form-row">
+      <text class="form-label">习惯名称</text>
+      <input value="{{newHabitName}}" placeholder="例如：吃水果" bindinput="onNameInput" />
+    </view>
+    <view class="form-row">
+      <text class="form-label">计量单位</text>
+      <input value="{{newHabitUnit}}" placeholder="例如：次、杯、个" bindinput="onUnitInput" />
+    </view>
+    <view class="form-row">
+      <text class="form-label">每日目标</text>
+      <input type="number" value="{{newHabitTarget}}" placeholder="例如：3" bindinput="onTargetInput" />
+    </view>
+  </view>
+</modal>
