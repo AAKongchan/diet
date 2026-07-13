@@ -1,9 +1,9 @@
 /**
  * 转盘页：随机抽取各地区食谱
  */
-const { getAllRecipes } = require('../../utils/recipe-data.js')
+const { getRegions } = require('../../utils/recipe-data.js')
 
-const COLORS = ['#4CAF50', '#2196F3', '#FF9800', '#9C27B0', '#F44336', '#00BCD4', '#8BC34A', '#FF5722', '#3F51B5', '#009688']
+const COLORS = ['#4CAF50', '#2196F3', '#FF9800', '#9C27B0', '#F44336']
 
 Page({
   data: {
@@ -14,12 +14,28 @@ Page({
   },
 
   onLoad() {
-    const recipes = getAllRecipes()
-    const items = recipes.map((item, index) => ({
-      ...item,
-      name: item.name,
-      color: COLORS[index % COLORS.length]
-    }))
+    const regions = getRegions()
+    // 按地区分扇区，每个地区携带其全部食谱，结果再随机选一套
+    const items = regions.map((region, index) => {
+      const recipes = []
+      ;['breakfast', 'lunch', 'dinner'].forEach(meal => {
+        region.recipes[meal].forEach(recipe => {
+          recipes.push({
+            ...recipe,
+            regionId: region.id,
+            regionName: region.name,
+            mealType: meal,
+            mealName: meal === 'breakfast' ? '早餐' : meal === 'lunch' ? '午餐' : '晚餐'
+          })
+        })
+      })
+      return {
+        id: region.id,
+        name: region.name,
+        color: COLORS[index % COLORS.length],
+        recipes
+      }
+    })
     this.setData({ items })
   },
 
@@ -37,9 +53,13 @@ Page({
 
   onWheelFinish(e) {
     const { item } = e.detail
+    const recipes = item.recipes || []
+    const recipe = recipes.length > 0
+      ? recipes[Math.floor(Math.random() * recipes.length)]
+      : null
     this.setData({
       isSpinning: false,
-      resultRecipe: item,
+      resultRecipe: recipe,
       showResult: true
     })
   },

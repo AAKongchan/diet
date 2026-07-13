@@ -10,7 +10,7 @@
       class="wheel-sector"
       style="transform: rotate({{index * 360 / items.length}}deg); background: {{item.color}};"
     >
-      <view class="sector-text" style="transform: rotate({{360 / items.length / 2}}deg);">
+      <view class="sector-text">
         {{item.name}}
       </view>
     </view>

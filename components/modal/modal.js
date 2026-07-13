@@ -41,6 +41,9 @@ Component({
     },
     onMask() {
       this.triggerEvent('cancel')
+    },
+    noop() {
+      // 阻止冒泡占位方法
     }
   }
 })

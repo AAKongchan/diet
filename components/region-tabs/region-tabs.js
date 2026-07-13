@@ -17,7 +17,7 @@ Component({
     onTap(e) {
       const { id } = e.currentTarget.dataset
       if (id === this.data.activeId) return
-      this.setData({ activeId: id })
+      // 不修改内部 activeId，由父页面通过 props 控制
       this.triggerEvent('change', { id })
     }
   }
