@@ -9,9 +9,9 @@ Page({
     activeRegionId: '',
     currentRegion: null,
     meals: [
-      { key: 'breakfast', name: '早餐', color: '#FF9800' },
-      { key: 'lunch', name: '午餐', color: '#4CAF50' },
-      { key: 'dinner', name: '晚餐', color: '#2196F3' }
+      { key: 'breakfast', name: '早餐', color: '#FF9800', icon: '🌅' },
+      { key: 'lunch', name: '午餐', color: '#4CAF50', icon: '☀️' },
+      { key: 'dinner', name: '晚餐', color: '#2196F3', icon: '🌙' }
     ]
   },
 

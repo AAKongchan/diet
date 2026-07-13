@@ -35,9 +35,12 @@
   color: var(--text);
 }
 
-.title-dot {
-  width: 8rpx;
-  height: 32rpx;
-  border-radius: 4rpx;
+.meal-section .section-title::before {
+  display: none;
+}
+
+.meal-icon {
+  font-size: 36rpx;
   margin-right: 12rpx;
+  line-height: 1;
 }

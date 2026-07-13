@@ -1,4 +1,8 @@
 .tab-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
   height: calc(112rpx + env(safe-area-inset-bottom));
   background: #FFFFFF;
   border-top: 2rpx solid #E8E8E8;
@@ -8,6 +12,7 @@
   justify-content: space-around;
   padding-top: 8rpx;
   box-sizing: border-box;
+  z-index: 9999;
 }
 
 .tab-item {
@@ -18,10 +23,6 @@
   height: 96rpx;
   padding: 0 30rpx;
   min-width: 100rpx;
-}
-
-.tab-item-hover {
-  opacity: 0.6;
 }
 
 .tab-item.active {

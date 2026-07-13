@@ -16,7 +16,7 @@
 
       <view wx:for="{{meals}}" wx:key="key" class="meal-section">
         <view class="section-title" style="color: {{item.color}};">
-          <view class="title-dot" style="background: {{item.color}};"></view>
+          <text class="meal-icon">{{item.icon}}</text>
           {{item.name}}
         </view>
         <recipe-card
