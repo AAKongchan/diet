@@ -1,4 +1,4 @@
-<scroll-view class="region-tabs" scroll-x enhanced show-scrollbar="{{false}}">
+<scroll-view class="region-tabs" scroll-x enable-flex show-scrollbar="{{false}}">
   <view class="tabs-inner">
     <view
       wx:for="{{regions}}"

@@ -1,29 +1,38 @@
 .region-tabs {
   width: 100%;
-  white-space: nowrap;
+  height: 104rpx;
   background: #FFFFFF;
   border-bottom: 2rpx solid var(--border);
+  box-sizing: border-box;
 }
 
 .tabs-inner {
-  display: inline-flex;
+  display: flex;
+  flex-direction: row;
   align-items: center;
-  padding: 16rpx 24rpx;
-  gap: 16rpx;
+  height: 104rpx;
+  padding: 0 24rpx;
+  box-sizing: border-box;
 }
 
 .tab-item {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
   height: 64rpx;
   padding: 0 32rpx;
+  margin-right: 16rpx;
   font-size: 28rpx;
   color: var(--text-secondary);
   background: var(--bg);
   border-radius: 32rpx;
   transition: all 0.2s ease;
   min-width: 120rpx;
+  flex-shrink: 0;
+}
+
+.tab-item:last-child {
+  margin-right: 0;
 }
 
 .tab-item.active {
