@@ -25,12 +25,6 @@ Page({
     this.buildItems('all')
   },
 
-  onShow() {
-    if (typeof this.getTabBar === 'function' && this.getTabBar()) {
-      this.getTabBar().setData({ selected: 1 })
-    }
-  },
-
   buildItems(mealType) {
     const regions = getRegions()
     const meals = mealType === 'all'

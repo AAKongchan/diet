@@ -13,7 +13,6 @@
     "navigationStyle": "custom"
   },
   "tabBar": {
-    "custom": true,
     "color": "#999999",
     "selectedColor": "#4CAF50",
     "backgroundColor": "#FFFFFF",
@@ -21,23 +20,33 @@
     "list": [
       {
         "pagePath": "pages/index/index",
-        "text": "指南"
+        "text": "指南",
+        "iconPath": "assets/tabbar/guide.png",
+        "selectedIconPath": "assets/tabbar/guide-active.png"
       },
       {
         "pagePath": "pages/lottery/lottery",
-        "text": "转盘"
+        "text": "转盘",
+        "iconPath": "assets/tabbar/lottery.png",
+        "selectedIconPath": "assets/tabbar/lottery-active.png"
       },
       {
         "pagePath": "pages/bmi/bmi",
-        "text": "BMI"
+        "text": "BMI",
+        "iconPath": "assets/tabbar/bmi.png",
+        "selectedIconPath": "assets/tabbar/bmi-active.png"
       },
       {
         "pagePath": "pages/habits/habits",
-        "text": "习惯"
+        "text": "习惯",
+        "iconPath": "assets/tabbar/habits.png",
+        "selectedIconPath": "assets/tabbar/habits-active.png"
       },
       {
         "pagePath": "pages/more/more",
-        "text": "更多"
+        "text": "更多",
+        "iconPath": "assets/tabbar/more.png",
+        "selectedIconPath": "assets/tabbar/more-active.png"
       }
     ]
   },
